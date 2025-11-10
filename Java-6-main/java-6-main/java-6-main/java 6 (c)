@@ -1,0 +1,48 @@
+import java.util.*;
+import java.util.stream.*;
+
+class Product {
+    int id;
+    String name;
+    double price;
+
+    Product(int id, String name, double price) {
+        this.id = id;
+        this.name = name;
+        this.price = price;
+    }
+
+    @Override
+    public String toString() {
+        return id + " - " + name + " - " + price;
+    }
+}
+
+public class ProductStreamDemo {
+    public static void main(String[] args) {
+        List<Product> products = Arrays.asList(
+            new Product(1, "Laptop", 75000),
+            new Product(2, "Phone", 40000),
+            new Product(3, "Tablet", 25000),
+            new Product(4, "Smartwatch", 15000)
+        );
+
+        System.out.println("Products above 30,000:");
+        products.stream()
+                .filter(p -> p.price > 30000)
+                .forEach(System.out::println);
+
+        System.out.println("\nAverage Price:");
+        double avg = products.stream()
+                             .mapToDouble(p -> p.price)
+                             .average()
+                             .orElse(0);
+        System.out.println(avg);
+
+        System.out.println("\nList of Product Names:");
+        List<String> names = products.stream()
+                                     .map(p -> p.name)
+                                     .collect(Collectors.toList());
+        names.forEach(System.out::println);
+    }
+}
